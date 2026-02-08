@@ -1,0 +1,274 @@
+:root {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --line: #d9e0ef;
+  --ink: #15213d;
+  --muted: #5d6a8a;
+  --accent: #1f4bc6;
+  --danger: #c42a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 0% 0%, #e7edff 0, transparent 35%), var(--bg);
+}
+
+.app-header {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.9rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: calc(100vh - 110px);
+  overflow: auto;
+}
+
+.panel h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin: 0 0 0.6rem;
+}
+
+.op-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.92rem;
+}
+
+.danger-row {
+  color: var(--danger);
+}
+
+input[type="text"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.48rem 0.56rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.48rem 0.68rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: #b7c4e6;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.btn-small {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.82rem;
+}
+
+.table-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar-left {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.inline-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.status {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  min-height: 2rem;
+}
+
+.table-wrap {
+  overflow: auto;
+  flex: 1;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f8faff;
+  z-index: 1;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  padding: 0.46rem 0.52rem;
+}
+
+th:first-child,
+td:first-child {
+  width: 40px;
+}
+
+td .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+td .tag {
+  border: 1px solid #c9d4ee;
+  background: #edf2ff;
+  border-radius: 999px;
+  padding: 0.03rem 0.44rem;
+  font-size: 0.8rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.8rem;
+  border: 1px solid;
+}
+
+.badge.true {
+  background: #ffecec;
+  border-color: #f4b6b6;
+  color: #8d1414;
+}
+
+.badge.false {
+  background: #eefaf0;
+  border-color: #bae3c2;
+  color: #1f5f2a;
+}
+
+.backup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.backup-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.46rem;
+  font-size: 0.85rem;
+}
+
+.backup-item button {
+  margin-top: 0.32rem;
+}
+
+@media (max-width: 1020px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .table-section {
+    height: auto;
+    min-height: 0;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-right {
+    justify-content: space-between;
+  }
+}

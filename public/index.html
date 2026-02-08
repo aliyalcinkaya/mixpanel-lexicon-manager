@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mixpanel Lexicon Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Mixpanel Lexicon Manager</h1>
+      <p class="subtitle">Bulk-manage event definitions, tags, hidden/dropped flags, and backups.</p>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <section>
+          <h2>Bulk Operations</h2>
+          <p class="small">Checked operations run together on selected rows.</p>
+
+          <label class="op-row">
+            <input type="checkbox" id="op-add-tags-enabled" />
+            <span>Add tags</span>
+          </label>
+          <input id="op-add-tags" type="text" placeholder="analytics, growth" />
+
+          <label class="op-row">
+            <input type="checkbox" id="op-remove-tags-enabled" />
+            <span>Remove tags</span>
+          </label>
+          <input id="op-remove-tags" type="text" placeholder="deprecated, old" />
+
+          <label class="op-row">
+            <input type="checkbox" id="op-hidden-enabled" />
+            <span>Set hidden</span>
+          </label>
+          <select id="op-hidden">
+            <option value="true">Hidden</option>
+            <option value="false">Visible</option>
+          </select>
+
+          <label class="op-row">
+            <input type="checkbox" id="op-dropped-enabled" />
+            <span>Set dropped</span>
+          </label>
+          <select id="op-dropped">
+            <option value="true">Dropped</option>
+            <option value="false">Not dropped</option>
+          </select>
+
+          <label class="op-row">
+            <input type="checkbox" id="op-description-enabled" />
+            <span>Set description</span>
+          </label>
+          <textarea id="op-description" rows="3" placeholder="New description for selected events"></textarea>
+
+          <label class="op-row danger-row">
+            <input type="checkbox" id="op-delete-enabled" />
+            <span>Delete selected schemas</span>
+          </label>
+
+          <button id="apply-ops" class="btn btn-primary">Apply Selected Operations</button>
+        </section>
+
+        <section>
+          <h2>Backups</h2>
+          <button id="create-backup" class="btn">Create backup now</button>
+          <div id="backup-list" class="backup-list"></div>
+        </section>
+      </aside>
+
+      <section class="table-section">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="search-input" type="search" placeholder="Search by name, display name, description, tags" />
+            <select id="filter-hidden" title="Filter by hidden state">
+              <option value="all">All hidden states</option>
+              <option value="hidden">Hidden only</option>
+              <option value="visible">Visible only</option>
+            </select>
+            <select id="filter-dropped" title="Filter by dropped state">
+              <option value="all">All dropped states</option>
+              <option value="dropped">Dropped only</option>
+              <option value="not_dropped">Not dropped only</option>
+            </select>
+            <input id="filter-tags" type="text" placeholder="Filter tags: growth, paid" />
+            <label class="inline-label">
+              <input id="events-only" type="checkbox" checked />
+              Events only
+            </label>
+          </div>
+          <div class="toolbar-right">
+            <span id="selection-count">0 selected</span>
+            <button id="refresh-btn" class="btn">Refresh</button>
+          </div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" id="select-all" />
+                </th>
+                <th>Event</th>
+                <th>Display name</th>
+                <th>Description</th>
+                <th>Tags</th>
+                <th>Hidden</th>
+                <th>Dropped</th>
+                <th>Properties</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
