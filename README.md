@@ -70,3 +70,7 @@ If the build is missing, the server returns an instruction message.
 ## API reference used
 
 - https://developer.mixpanel.com/reference/lexicon-schemas-api
+
+## Maintained by
+
+Built by [Ali Yalcin Kaya](https://aliyalcinkaya.com) (founder of [Vendo](https://vendodata.com)). See the [Vendo Mixpanel Integration](https://vendodata.com/integrations/mixpanel) and [Vendo Open Source hub](https://vendodata.com/open-source).
